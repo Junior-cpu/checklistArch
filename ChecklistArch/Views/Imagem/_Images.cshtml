@@ -1,0 +1,74 @@
+﻿@model ImagemModel
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  
+</head>
+<body class="config">
+    <main class="cards">
+        <section class="card contact">
+            <div class="icon" id="imagem-container">
+                <img class="img-thumbnail img-responsive" src="@Url.Action("ExibirImagem", "Imagem", new {id=Model.Id})" height="100" />
+            </div>
+            <span class="fonte">Line : @Model.LineModel.Line</span>
+            <span class="font" id="outputfile" name='outputfile'>@Model.ImageName</span>
+ 
+            <div class="botoes">
+                <a href="#" class="btn-delete  btn btn-danger igual" id="@Model.Id">excluir</a>
+            </div>
+     
+            <div class="botoes">
+                <a href="#" class="btn-img-img btn btn-primary igual" id="@Model.Id">visualizar imagem</a>
+            </div>
+      
+        </section>
+    </main>
+</body>
+</html>
+
+
+<style>
+    .config{
+        max-width:100% !important;
+        max-height:100% !important;
+        overflow-y:auto;
+        overflow-x:auto;
+    }
+    img .img-thumbnail{
+        max-width: 100% !important;
+        max-height: 100% !important;
+    }
+    .btn-delete {
+   
+        margin-bottom:7px;
+    }
+    .botoes{
+        cursor:pointer;
+       
+    }
+    .igual{
+        width:150px;
+    }
+    section .card.contact{
+        max-width:180px !important;
+    }
+    span.font{
+        width:15ch;
+        white-space: nowrap !important; /* Impede que o texto quebre para a linha seguinte */
+        overflow: hidden !important; /* Oculta o texto que excede o espaço disponível */
+        text-overflow: ellipsis !important;
+    }
+
+    span.fonte {
+        width: 15ch;
+        white-space: nowrap !important; /* Impede que o texto quebre para a linha seguinte */
+        overflow: hidden !important; /* Oculta o texto que excede o espaço disponível */
+        text-overflow: ellipsis !important;
+    }
+</style>
+
+
+
+

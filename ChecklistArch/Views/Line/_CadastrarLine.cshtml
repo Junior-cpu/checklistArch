@@ -1,0 +1,30 @@
+﻿@model LineModel
+
+<form asp-controller="Line" asp-action="CadastrarLine" method="post" id="modalBody">
+    <label for="Building" class="d-grid gap-2 d-md-flex justify-content-md-start ver">Building *</label>
+    <select asp-for="BuildingModelId" class="form-control text-uppercase mb-2" id="select-merge-linha" required>
+        <option value="" selected></option>
+        @foreach (var build in @ViewBag.build)
+        {
+            <option value="@build.Id">@build.Building</option>
+
+        }
+
+    </select>
+
+    <div class="form-group">
+        <label for="Line" class="d-grid gap-2 d-md-flex justify-content-md-start ver">Linha *</label>
+        <input type="text" asp-for="Line" class="form-control text-uppercase" placeholder="digite o nome da linha" id="box-cadastro-line" onfocusout="AtivaLineCadastro" minlength="2" required>
+        @*     <span class="d-grid gap-2 d-md-flex justify-content-md-star" id="ispan-line-cadastro">Campo linha é obrigatório</span> *@
+        @Html.ValidationMessageFor(x => x.Line)
+
+    </div>
+    <button id="btn-line-cadastro" type="submit" class="btn btn-primary" style="display:block;width:100%;margin-top:15px">Adicionar</button>
+    <a class="btn btn-secondary btn-lg " role="button" asp-action="Index" asp-controller="LIne" style="display:block;width:100%;margin-top:15px">Cancelar</a>
+</form>
+
+<style>
+    .ver {
+        color: red;
+    }
+</style>

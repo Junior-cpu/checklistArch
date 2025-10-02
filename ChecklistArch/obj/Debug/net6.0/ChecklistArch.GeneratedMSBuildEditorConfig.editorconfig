@@ -1,0 +1,115 @@
+is_global = true
+build_property.TargetFramework = net6.0
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = ChecklistArch
+build_property.RootNamespace = ChecklistArch
+build_property.ProjectDir = C:\Users\saotpaul\Desktop\ChecklistArch\ChecklistArch\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 6.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = C:\Users\saotpaul\Desktop\ChecklistArch\ChecklistArch
+build_property._RazorSourceGeneratorDebug = 
+
+[C:/Users/saotpaul/Desktop/ChecklistArch/ChecklistArch/Views/CheckListArch/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2hlY2tMaXN0QXJjaFxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/saotpaul/Desktop/ChecklistArch/ChecklistArch/Views/CheckListArch/_CadastrarCheck.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2hlY2tMaXN0QXJjaFxfQ2FkYXN0cmFyQ2hlY2suY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/saotpaul/Desktop/ChecklistArch/ChecklistArch/Views/CheckListArch/_EditCheck.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2hlY2tMaXN0QXJjaFxfRWRpdENoZWNrLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/saotpaul/Desktop/ChecklistArch/ChecklistArch/Views/CheckListArch/_Image.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2hlY2tMaXN0QXJjaFxfSW1hZ2UuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/saotpaul/Desktop/ChecklistArch/ChecklistArch/Views/Home/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/saotpaul/Desktop/ChecklistArch/ChecklistArch/Views/Home/Lines.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxMaW5lcy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/saotpaul/Desktop/ChecklistArch/ChecklistArch/Views/Home/Privacy.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxQcml2YWN5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/saotpaul/Desktop/ChecklistArch/ChecklistArch/Views/Imagem/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSW1hZ2VtXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/saotpaul/Desktop/ChecklistArch/ChecklistArch/Views/Imagem/_Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSW1hZ2VtXF9DcmVhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/saotpaul/Desktop/ChecklistArch/ChecklistArch/Views/Imagem/_DeleteImage.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSW1hZ2VtXF9EZWxldGVJbWFnZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/saotpaul/Desktop/ChecklistArch/ChecklistArch/Views/Imagem/_Imagen.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSW1hZ2VtXF9JbWFnZW4uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/saotpaul/Desktop/ChecklistArch/ChecklistArch/Views/Imagem/_Images.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSW1hZ2VtXF9JbWFnZXMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/saotpaul/Desktop/ChecklistArch/ChecklistArch/Views/Line/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTGluZVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/saotpaul/Desktop/ChecklistArch/ChecklistArch/Views/Line/_CadastrarLine.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTGluZVxfQ2FkYXN0cmFyTGluZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/saotpaul/Desktop/ChecklistArch/ChecklistArch/Views/Line/_DeleteLine.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTGluZVxfRGVsZXRlTGluZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/saotpaul/Desktop/ChecklistArch/ChecklistArch/Views/Line/_EditLine.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTGluZVxfRWRpdExpbmUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/saotpaul/Desktop/ChecklistArch/ChecklistArch/Views/PartNumber/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFydE51bWJlclxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/saotpaul/Desktop/ChecklistArch/ChecklistArch/Views/PartNumber/_CadastrarPartNumber.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFydE51bWJlclxfQ2FkYXN0cmFyUGFydE51bWJlci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/saotpaul/Desktop/ChecklistArch/ChecklistArch/Views/PartNumber/_EditPartNumber.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFydE51bWJlclxfRWRpdFBhcnROdW1iZXIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/saotpaul/Desktop/ChecklistArch/ChecklistArch/Views/Shared/Error.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/saotpaul/Desktop/ChecklistArch/ChecklistArch/Views/Shared/_ValidationScriptsPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/saotpaul/Desktop/ChecklistArch/ChecklistArch/Views/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/saotpaul/Desktop/ChecklistArch/ChecklistArch/Views/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/saotpaul/Desktop/ChecklistArch/ChecklistArch/Views/Shared/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = b-gmsn4784vi

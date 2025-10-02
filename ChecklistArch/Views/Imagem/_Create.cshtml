@@ -1,0 +1,56 @@
+﻿@model ImagemModel
+
+<div class="text-center">
+
+    <h2>Upload de Imagens</h2>
+    <form asp-action="Upload" method="post" enctype="multipart/form-data">
+        <label for="Building" class="d-grid gap-2 d-md-flex justify-content-md-start" style="font-size:.9rem;color:#e83b31">Building *</label>
+        <select asp-for="BuildingModelId" class="form-control text-uppercase mb-2" id="select-merge-linha" required>
+            <option value="" selected></option>
+            @foreach (var build in @ViewBag.build)
+            {
+                <option value="@build.Id">@build.Building</option>
+
+            }
+
+        </select>
+        @*  <span class="d-grid gap-2 d-md-flex justify-content-md-star" id="span-merge-cadastro">Campo equipamento é obrigatório</span> *@
+        @Html.ValidationMessageFor(x => x.BuildingModelId)
+
+        <label for="Line" class="d-grid gap-2 d-md-flex justify-content-md-start mt-1" style="font-size:.9rem;color:#e83b31">Line *</label>
+        <select asp-for="LineModelId" class="form-control text-uppercase mb-2" id="select-merge-line" required>
+            <option value="" selected></option>
+            @foreach (var map in @ViewBag.line)
+            {
+
+                <option value="@map.Id">@map.Line</option>
+
+            }
+        </select>
+        @*  <span class="d-grid gap-2 d-md-flex justify-content-md-star" id="span-merge-cadastro">Campo equipamento é obrigatório</span> *@
+        @Html.ValidationMessageFor(x => x.LineModelId)
+
+        <input type="file" name="file" class="form-control"/>
+        <button type="submit" class="btn btn-success" style="display:block;width:100%;margin-top:15px">carregar imagem</button>
+        <a class="btn btn-secondary btn-md " role="button" asp-action="Index" asp-controller="Imagem" style="display:block;width:100%;margin-top:15px">Cancelar</a>
+    </form>
+
+</div>
+
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <script>
+        $(document).ready(function () {
+            $('#select-merge-linha').change(function () {
+                var buildingId = $(this).val();
+                $.getJSON('/Imagem/ObterLines', { buildingId: buildingId }, function (data) {
+                    $('#select-merge-line').empty();
+                    $('#select-merge-line').append($('<option>').text('Selecione uma line').attr('value', ''));
+                    $.each(data, function (index, item) {
+                        $('#select-merge-line').append($('<option>').text(item.line).attr('value', item.id));
+                    });
+                });
+            });
+        });
+
+    </script>

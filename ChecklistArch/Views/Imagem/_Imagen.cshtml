@@ -1,0 +1,7 @@
+﻿@model ImagemModel
+
+<div class="row d-flex justify-content-center">
+ 
+    <img class="img-thumbnail" src="@Url.Action("ExibirImagem2", "Imagem", new {id=Model.Id})" />
+    <a class="btn btn-secondary btn-lg " role="button" asp-action="Index" asp-controller="Imagem" style="display:block;width:100%;margin-top:15px">Cancelar</a>
+</div>

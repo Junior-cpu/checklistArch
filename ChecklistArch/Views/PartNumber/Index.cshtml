@@ -1,0 +1,177 @@
+﻿@model List<PartNumberModel>
+
+@{
+    ViewData["Title"] = "Áreas";
+}
+<div class="text-center">
+
+    <h2>Lines</h2>
+
+
+
+    <div class="d-grid gap-z d-md-flex justify-content-md-between">
+        <a class="btn btn-primary btn-cadas-partnumber" role="button">Cadastrar</a>
+
+        @if (TempData["MensagemSucesso"] != null)
+        {
+            <div class="toast align-items-center bg-success text-white border-0 text-center fw-bold " role="alert" aria-live="assertive" aria-atomic="true">
+                <div class="position-absolute">
+                    <div class="toast-body align-items-center alig text-center">
+                        @TempData["MensagemSucesso"]
+                    </div>
+                    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                </div>
+            </div>
+        }
+        @if (TempData["MensagemErro1"] != null)
+        {
+            <div class="toast bg-danger text-white border-0 text-center fw-bold" role="alert" aria-live="assertive" aria-atomic="true">
+                <div class=" position-absolute">
+                    <div class="toast-body">
+                        @TempData["MensagemErro1"]
+                    </div>
+                    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                </div>
+            </div>
+        }
+        @if (TempData["MensagemErro"] != null)
+        {
+            <div class="toast align-items-center bg-danger text-white border-0 text-center fw-bold" role="alert" aria-live="assertive" aria-atomic="true">
+                <div class="position-absolute">
+                    <div class="toast-body">
+                        @TempData["MensagemErro"]
+                    </div>
+                    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                </div>
+            </div>
+        }
+    </div>
+    <br />
+
+
+    <table class="table" id="myTable" style="text-transform:uppercase">
+        <thead>
+            <tr>
+
+                <th scope="col" style="text-align:center">Local</th>
+
+                <th scope="col" style="text-align:center">Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                foreach (PartNumberModel partNumber in Model)
+                {
+                    <tr>
+
+                     <td>@partNumber.Name</td>
+
+                        <td>
+                            <div class="btn-group" role="group">
+                                <a href="#" class="btn-edit-partnumber" id="@partNumber.Id">
+
+
+                                    <i class='bx bxs-edit bx-sm'></i>
+                                </a>
+                            </div>
+                        </td>
+
+                    </tr>
+                }
+            }
+
+        </tbody>
+    </table>
+                            
+
+
+
+
+    <div id="modalpartnumber" class="modal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Cadastrar Partnumber</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><span aria-hidden="true"></span></button>
+                </div>
+                <div class="modal-body">
+
+                    <div id="cadastropartnumber"></div>
+
+                </div>
+                <div class="modal-footer">
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="modalEdit-partnumber" class="modal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Editar Partnumber</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><span aria-hidden="true"></span></button>
+                </div>
+                <div class="modal-body">
+
+                    <div id="editpartnumber"></div>
+
+
+
+                </div>
+                <div class="modal-footer">
+                </div>
+            </div>
+        </div>
+    </div>
+
+@*     <div id="modalDelete-line" class="modal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Delete Line</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><span aria-hidden="true"></span></button>
+                </div>
+                <div class="modal-body">
+
+                    <div id="DeleteLine"></div>
+
+
+
+                </div>
+                <div class="modal-footer">
+                </div>
+            </div>
+        </div>
+    </div> *@
+</div>
+
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+
+<script>
+
+    $(document).ready(function () {
+
+        toast()
+
+    })
+
+    function toast() {
+        var message = '@TempData["MensagemSucesso"]';
+        var message1 = '@TempData["MensagemErro1"]';
+        var message2 = '@TempData["MensagemErro"]';
+
+        if (message != null || message1 != null || message2 != null) {
+
+            $('.toast').toast('show')
+        }
+    }
+</script>
+
+
+
+
+

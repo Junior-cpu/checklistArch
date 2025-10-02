@@ -1,0 +1,38 @@
+﻿@model LineModel
+
+<form asp-controller="Line" asp-action="Edit" method="post" id="modalBody">
+
+    <input type="hidden" asp-for="Id" />
+    <div class="form-group">
+        <label for="Line" class="d-grid gap-2 d-md-flex justify-content-md-start">Linha</label>
+        <input type="text" asp-for="Line" class="form-control text-uppercase" placeholder="O nome da linha é obrigatório" id="box-line-edit" onfocusout="AtivaLine()" minlength="2" required>
+        <span class="d-grid gap-2 d-md-flex justify-content-md-star" id="ispan-line-edit">Campo linha é obrigatório</span>
+        @Html.ValidationMessageFor(x => x.Line)
+
+    </div>
+    <button id="btn-line-edit" type="submit" class="btn btn-primary" style="display:block;width:100%;margin-top:15px">Editar</button>
+    <a class="btn btn-secondary btn-lg btn-line-edit" role="button" asp-action="Index" asp-controller="Line" style="display:block;width:100%;margin-top:15px">Cancelar</a>
+</form>
+
+<script>
+
+    function AtivaLine() {
+
+        var line = $("#box-line-edit").val();
+        var ocultaEdit = document.getElementById("ispan-line-edit")
+
+
+        if (line == "") {
+
+            ocultaEdit.style.visibility = 'visible';
+            var btn = document.getElementById("btn-line-edit").disabled = true;
+            document.getElementById("box-line-edit").style.borderColor = 'red';
+        }
+        else {
+
+            ocultaEdit.style.visibility = 'hidden';
+            var btn = document.getElementById("btn-line-edit").disabled = false;
+            document.getElementById("box-line-edit").style.borderColor = '#ced4da';
+        }
+    }
+</script>

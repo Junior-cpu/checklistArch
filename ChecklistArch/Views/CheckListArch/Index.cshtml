@@ -1,0 +1,250 @@
+﻿@model List<CheklistArchModel>
+
+@{
+    ViewData["Title"] = "CheckList Arch";
+}
+<a class="btn btn-primary btn-cadastro-merge" role="button">Adicionar</a>
+<div class="text-center scrol">
+
+    <h2>CheckList Arch</h2>
+
+    @if (TempData["MensagemSucesso"] != null)
+    {
+
+        <div class="alert alert-success" role="alert" style="display:block;width:100%;margin-top:15px">
+
+            @TempData["MensagemSucesso"]
+        </div>
+    }
+
+   
+    <div class="tabela">
+
+        <table class="table" id="myTable" style="text-transform:uppercase;text-align:center">
+            <thead>
+                <tr>
+
+                    <th scope="col" style="text-align:center">Buiding</th>
+                    <th scope="col" style="text-align:center">Line</th>
+                    <th scope="col" style="text-align:center">Ordem produção</th>
+                    <th scope="col" style="text-align:center">Partnumber</th>
+                    <th scope="col" style="text-align:center">Job Trigger</th>
+                    <th scope="col" style="text-align:center">Pacemaker</th>
+                    <th scope="col" style="text-align:center">Rate</th>
+                    <th scope="col" style="text-align:center">Observação</th>
+                    <th scope="col" style="text-align:center">Data</th>
+                    <th scope="col" style="text-align:center">Edit</th>
+                    <th scope="col" style="text-align:center">Imagem</th>
+
+
+
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    foreach (CheklistArchModel check in Model)
+                    {
+                        <tr>
+
+
+                            <td>@check.BuildingModel.Building</td>
+                            <td>@check.LineModel.Line</td>
+                            <td>@check.Op</td>
+                            <td>@check.Partnumber</td>
+                            <td>@check.Job_Trigger_Station</td>
+
+                        
+
+                            @if (check.Pacemaker_Status.ToLower() == "sim")
+                            {
+                                <td style="background:#3CB371">@check.Pacemaker_Station</td>
+                            }
+                            else
+                            {
+                                <td style="background:#FF6347">@check.Pacemaker_Station</td>
+                             
+                            }
+
+
+                            @if (check.Rate.ToLower() == "ok")
+                            {
+                                <td style="background:#3CB371">@check.Rate</td>
+                            }
+                            else
+                            {
+                                <td style="background:#FF6347">@check.Rate</td>
+
+                            }
+
+                            @if(check.Observacao.ToLower() == "ok" || check.Observacao.ToLower() == "n/a")
+                            {
+                                
+                                <td>@check.Observacao</td>
+                            }
+                            else
+                            {
+                                <td style="background:#FFD700">@check.Observacao</td>
+                            }
+
+                            <td>@check.Update_Date.ToString("dd/MM/yyyy")</td>
+                            <td>
+                                <div class="btn-group" role="group">
+                                    <a href="#" class="btn-edit-check" id="@check.Id">
+
+                                        <i class='bx bxs-edit bx-sm'></i>
+
+                                    </a>
+                                </div>
+                            </td>
+                            <td>
+
+                                @if(check.Imagem != null)
+                                {
+                                <div class="btn-group" role="group">
+                                        <a href="#" class="btn-outline-secondary" id="@check.Id">
+
+                                        <i class='bx  bx-paperclip bx-sm'></i>
+
+                                    </a>
+                                </div>
+
+                                }
+                                else
+                                {
+                                    <div class="btn-group" role="group" style="display:none">
+                                        <a href="#" class="btn-outline-info" id="@check.Id">
+
+                                            <i class='bx  bx-paperclip bx-sm'></i>
+
+                                        </a>
+                                    </div>
+                                }
+                            </td>
+                        </tr>
+                    }
+                }
+
+            </tbody>
+        </table>
+    </div>
+                    
+
+                 
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+
+<script>
+    $(document).ready(function () {
+
+        setTimeout(function () {
+            $(".alert").alert('close');
+        }, 5000)
+
+    });
+</script>
+                
+
+
+
+
+<div id="modalcheck" class="modal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Cadastrar</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><span aria-hidden="true"></span></button>
+            </div>
+            <div class="modal-body">
+
+                <div id="cadastroMerge"></div>
+
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div id="modalEditcheck" class="modal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Editar</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><span aria-hidden="true"></span></button>
+            </div>
+            <div class="modal-body">
+
+                <div id="editcheck"></div>
+
+
+
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div id="modalImg" class="modal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4  style="text-align:center"></h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><span aria-hidden="true"></span></button>
+            </div>
+            <div class="modal-body">
+
+                <div id="img"></div>
+
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@*     <div id="modalDelete-line" class="modal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Delete Line</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><span aria-hidden="true"></span></button>
+                </div>
+                <div class="modal-body">
+
+                    <div id="DeleteLine"></div>
+
+
+
+                </div>
+                <div class="modal-footer">
+                </div>
+            </div>
+        </div>
+    </div> *@
+
+
+<style>
+    td{
+        white-space:nowrap;
+        text-align:center !important;
+    }
+    th{
+        white-space:nowrap;
+    }
+    .table td{
+        max-width: 45ch;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+       
+    }
+</style>
+
+
+

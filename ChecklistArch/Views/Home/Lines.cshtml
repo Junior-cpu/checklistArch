@@ -1,0 +1,41 @@
+﻿@model List<LineModel>
+
+<table class="table" id="myTable" style="text-transform:uppercase">
+    <thead>
+        <tr>
+
+            <th scope="col" style="text-align:center">Nome</th>
+
+            <th scope="col" style="text-align:center">Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Any())
+        {
+            foreach (LineModel line in Model)
+            {
+                <tr>
+
+
+                    <td>@line.Line</td>
+
+
+                    <td>
+                        <div class="btn-group" role="group">
+                            <a href="#" class="btn-edit" id="@line.Id">
+
+
+                                <i class='bx bxs-edit bx-sm'></i>
+                            </a>
+                            @*      <a href="#" class="btn-delete" id="@area.Id" >
+                    <i class='bx bx-trash bx-sm' id="trash"></i></a> *@
+
+                        </div>
+                    </td>
+
+                </tr>
+            }
+        }
+
+    </tbody>
+</table>

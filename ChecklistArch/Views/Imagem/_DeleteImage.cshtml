@@ -1,0 +1,13 @@
+﻿@model ImagemModel
+@{
+    ViewData["Title"] = "listagem de usuario";
+}
+<div class="text-center mb-4">
+
+    <h4 class=""> Deseja deletar a imagem  @Model.ImageName ?</h4>
+
+</div>
+<div class="btn-group" style="display:flex;justify-content:space-evenly;">
+    <a class="btn btn-secondary btn-md btn-block" role="button" asp-action="Index" asp-controller="Imagem">Cancelar</a>
+    <a class="btn btn-danger btn-md  btn-block" role="button" asp-action="Apagar" asp-controller="Imagem" asp-route-id="@Model.Id">Confirmar</a>
+</div>

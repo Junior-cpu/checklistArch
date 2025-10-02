@@ -1,0 +1,172 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+html, body {
+    font-family: "Poppins", sans-serif;
+    font-weight: 300;
+    font-style: normal;
+}
+
+
+
+body {
+    font-size: 1.2rem;
+}
+@media (min-width: 1024px) {
+    html {
+        font-size: 1rem;
+        overflow-x: hidden;
+    }
+
+    .tabela {
+        width: 100%;
+        position: relative;
+        overflow-x: auto;
+    }
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: .8rem;
+        overflow-x: hidden;
+    }
+
+    .tabela {
+        width:100%;
+       position:relative;
+       overflow-x:auto;
+    }
+ 
+}
+
+@media (max-width: 425px) {
+    html {
+        font-size: .6rem;
+    }
+
+    body {
+        overflow-x: hidden
+    }
+
+    .tabela {
+        width: 100%;
+        position: relative;
+        overflow-x: auto;
+    }
+    .container-fluid{
+        width:100% !important;
+    }
+     div .conjunto {
+        display: block !important;
+        width: 100% !important;
+     }
+    .search-container {
+        width: 95% !important;
+        margin-left:20px;
+    }
+    /*.bx.bx-search{
+        display:none;
+    }*/
+    .dropdown-content{
+        margin-top:10px;
+        margin-bottom:20px;
+    }
+    .btn-img {
+        width: 100% !important;
+    }
+    main.cards {
+        margin-left: 33%;
+    }
+    footer.footer {
+      display:none;
+    }
+}
+@media (max-width: 375px) {
+    html {
+        font-size: .6rem;
+    }
+
+    body {
+        overflow-x: hidden
+    }
+
+    .tabela {
+        width: 100%;
+        position: relative;
+        overflow-x: auto;
+    }
+    main.cards {
+        margin-left: 25%;
+    }
+}
+@media (max-width: 320px) {
+    html {
+        font-size: .6rem;
+    }
+
+    body {
+        overflow-x: hidden
+    }
+
+    .tabela {
+        width: 100%;
+        position: relative;
+        overflow-x: auto;
+    }
+    main.cards {
+        margin-left: 15%;
+    }
+}
+
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+.footer {
+    height: 60px; /* Defina a altura do seu rodapé */
+  
+    text-align: center;
+    padding: 20px; /* Espaçamento interno */
+    position: absolute; /* Posiciona o footer de forma absoluta em relação ao .wrapper */
+    bottom: 0; /* Fixa na parte inferior do wrapper */
+    width: 100%; /* Garante que o footer ocupe toda a largura */
+}
+
+
+
+
+.box-degrade {
+    width: 100%;
+    padding: 40vh;
+/*     display: flex;*/
+
+/*    background-size: 500% 100%;*/
+/*        animation: degrade-animado 5s infinite alternate;
+        animation: degrade-animado 3s ease-in-out infinite alternate;*/
+   /* background-size: auto;*/
+    background-position: 0% 0%;
+    background-repeat: repeat;
+    background-color: rgba(0,0,0,0);
+    background-size: cover;
+    animation-name: degrade-animado;
+    animation-duration: 10s; /* Duração da animação */
+    background-image: radial-gradient(circle farthest-corner at 0.8% 3.1%, rgba(255,188,224,1) 0%, rgba(170,165,255,1) 46%, rgba(165,255,205,1) 100%);
+    animation-iteration-count: infinite; /* Repete a animação infinitamente */
+    animation-timing-function: linear; /* Define a aceleração da animação (ex: linear, ease-in) */
+}
+
+@keyframes degrade-animado {
+    from{
+        background-position: 0% 0%;
+    }
+
+    to{
+        background-position: 100% 100%;
+    }
+}

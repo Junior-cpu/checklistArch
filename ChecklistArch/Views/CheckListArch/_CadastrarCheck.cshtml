@@ -1,0 +1,117 @@
+﻿@model CheklistArchModel
+
+<form asp-controller="ChecklistArch" asp-action="CadastraCheck" method="post" id="modalBody" enctype="multipart/form-data">
+
+
+    <div class="form-group">
+     
+
+        <label for="Building" class="d-grid gap-2 d-md-flex justify-content-md-start ver">Building *</label>
+        <select asp-for="BuildingModelId" class="form-control text-uppercase mb-2" id="select-merge-linha"  required>
+            <option value="" selected></option>
+            @foreach (var build in @ViewBag.build)
+            {
+                <option value="@build.Id">@build.Building</option>
+
+            }
+         
+        </select>
+       @*  <span class="d-grid gap-2 d-md-flex justify-content-md-star" id="span-merge-cadastro">Campo equipamento é obrigatório</span> *@
+        @Html.ValidationMessageFor(x => x.BuildingModelId)
+
+        <label for="Line" class="d-grid gap-2 d-md-flex justify-content-md-start mt-1 ver">factory map station *</label>
+        <select asp-for="LineModelId" class="form-control text-uppercase mb-2" id="select-merge-line"  required>
+            <option value="" selected></option>
+            @foreach (var map in @ViewBag.line)
+            {
+               
+                <option value="@map.Id">@map.Line</option>
+
+            }
+        </select>
+      
+        @Html.ValidationMessageFor(x => x.LineModelId)
+
+        <label for="Op" class="d-grid gap-2 d-md-flex justify-content-md-start mt-1 ver">op *</label>
+        <input type="text" asp-for="Op" class="form-control text-uppercase mb-2" id="box-merge-cadastro" maxlength="8" required>
+      
+        @Html.ValidationMessageFor(x => x.Op)
+        <label for="Partnumber" class="d-grid gap-2 d-md-flex justify-content-md-start mt-1 ver">partnumber *</label>
+        <input type="text" asp-for="Partnumber" class="form-control text-uppercase mb-2"  id="box-merge-cadastro"  minlength="2" required>
+     
+        @Html.ValidationMessageFor(x => x.Partnumber)
+
+        <label for="Pacemaker_Station" class="d-grid gap-2 d-md-flex justify-content-md-start mt-1 ver">pacemaker *</label>
+        <input type="text" asp-for="Pacemaker_Station" class="form-control text-uppercase mb-2" id="box-merge-cadastro"  minlength="2" required>
+  
+        @Html.ValidationMessageFor(x => x.Pacemaker_Station)
+
+        <label for="Pacemaker_Status" class="d-grid gap-2 d-md-flex justify-content-md-start mt-1 ver">pacemaker está correto? *</label>
+        <select asp-for="Pacemaker_Status" class="form-control text-uppercase mb-2" id="select-merge-cadastro-area"  required>
+            <option value="" selected></option>
+          
+                <option value="Sim">Sim</option>
+                <option value="Nao">Não</option>
+            
+        </select>
+
+
+        <label for="Job_Trigger_Station" class="d-grid gap-2 d-md-flex justify-content-md-start mt-1 ver">job trigger *</label>
+        <input type="text" asp-for="Job_Trigger_Station" class="form-control text-uppercase mb-2" id="box-merge-cadastro"  minlength="2" required>
+  
+        @Html.ValidationMessageFor(x => x.Job_Trigger_Station)
+
+
+
+        <label for="Trigger_Status" class="d-grid gap-2 d-md-flex justify-content-md-start mt-1 ver" style="display:none"></label>
+        <select asp-for="Trigger_Status" class="form-control text-uppercase mb-2" id="select-merge-cadastro-area"  required style="display:none">
+            <option value="Sim" selected></option>
+
+            <option value="Sim">Sim</option>
+            <option value="Nao">Não</option>
+
+        </select>
+
+        <label for="Rate" class="d-grid gap-2 d-md-flex justify-content-md-start mt-1 ver">rate ok? *</label>
+        <select asp-for="Rate" class="form-control text-uppercase mb-2" id="select-merge-cadastro-area" required >
+            <option value="" selected></option>
+
+            <option value="OK">OK</option>
+            <option value="NOK">NOK</option>
+
+        </select>
+
+        <label for="Observacao" class="d-grid gap-2 d-md-flex justify-content-md-start mt-1 ver">observação *</label>
+        <textarea type="text" asp-for="Observacao" class="form-control text-uppercase mb-2" id="box-merge-cadastro"  minlength="2" required></textarea>
+   
+        <label for="" class="d-grid gap-2 d-md-flex justify-content-md-start mt-1">Adicionar imagem</label>
+        <input type="file" name="file" class="form-control" />
+    </div>
+
+    <button id="btn-merge-cadastro" type="submit" class="btn btn-primary" style="display:block;width:100%;margin-top:15px">Adicionar</button>
+    <a class="btn btn-secondary btn-lg " role="button" asp-action="Index" asp-controller="ChecklistArch" style="display:block;width:100%;margin-top:15px">Cancelar</a>
+</form>
+
+
+<script>
+ 
+    $(document).ready(function () {
+        $('#select-merge-linha').change(function () {
+            var buildingId = $(this).val();
+            $.getJSON('/ChecklistArch/ObterLines', { buildingId: buildingId }, function (data) {
+                $('#select-merge-line').empty();
+                $('#select-merge-line').append($('<option>').text('Selecione uma line').attr('value', ''));
+                $.each(data, function (index, item) {
+                    $('#select-merge-line').append($('<option>').text(item.line).attr('value', item.id));
+                });
+            });
+        });
+    });
+
+</script>
+
+<style>
+    .ver {
+        color: red;
+    }
+</style>

@@ -1,0 +1,19 @@
+﻿@model PartNumberModel
+
+<form asp-controller="PartNumber" asp-action="CadastrarPartnumber" method="post" id="modalBody">
+
+
+    <div class="form-group">
+        <label for="Name" class="d-grid gap-2 d-md-flex justify-content-md-start">Linha</label>
+        <input type="text" asp-for="Name" class="form-control text-uppercase" placeholder="digite o nome da linha" id="box-cadastro-partnumber" onfocusout="AtivaPartnumberCadastro" minlength="2">
+        
+        @Html.ValidationMessageFor(x => x.Name)
+
+    </div>
+    <button id="btn-partnumber-cadastro" type="submit" class="btn btn-primary" style="display:block;width:100%;margin-top:15px">Adicionar</button>
+    <a class="btn btn-secondary btn-lg " role="button" asp-action="Index" asp-controller="PartNumber" style="display:block;width:100%;margin-top:15px">Cancelar</a>
+</form>
+
+
+
+

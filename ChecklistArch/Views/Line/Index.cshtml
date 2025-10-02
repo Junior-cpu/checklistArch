@@ -1,0 +1,160 @@
+﻿@model List<LineModel>
+
+@{
+    ViewData["Title"] = "Áreas";
+}
+<div class="text-center">
+
+    <h2>Lines</h2>
+
+
+
+    <div class="d-grid gap-z d-md-flex justify-content-md-between">
+        <a class="btn btn-primary btn-cadas-line" role="button">Cadastrar</a>
+    </div>
+    @if (TempData["MensagemSucesso"] != null)
+    {
+
+        <div class="alert alert-success" role="alert" style="display:block;width:100%;margin-top:15px;text-align:center !important">
+
+            @TempData["MensagemSucesso"]
+        </div>
+    }
+    @if (TempData["MensagemErro"] != null)
+    {
+
+        <div class="alert alert-danger" role="alert" style="display:block;width:100%;margin-top:15px;text-align:center !important">
+
+            @TempData["MensagemErro"]
+        </div>
+    }
+    @if (TempData["MensagemErro1"] != null)
+    {
+
+        <div class="alert alert-danger" role="alert" style="display:block;width:100%;margin-top:15px;text-align:center !important">
+
+            @TempData["MensagemErro1"]
+        </div>
+    }
+
+    <table class="table" id="myTable" style="text-transform:uppercase">
+        <thead>
+            <tr>
+
+                <th scope="col" style="text-align:center">Local</th>
+
+                <th scope="col" style="text-align:center">Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                foreach (LineModel lines in Model)
+                {
+                    <tr>
+
+
+                        <td>@lines.Line</td>
+
+
+                        <td>
+                            <div class="btn-group" role="group">
+                                <a href="#" class="btn-edit-line" id="@lines.Id">
+
+
+                                    <i class='bx bxs-edit bx-sm'></i>
+                                </a>
+                                @*   <a href="#" class="btn-delete-line" id="@line.Id">
+                        <i class='bx bx-trash bx-sm' id="trash"></i>
+                        </a> *@
+
+                            </div>
+                        </td>
+
+                    </tr>
+                }
+            }
+
+        </tbody>
+    </table>
+
+
+
+    <div id="modalLine" class="modal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Cadastrar Linha</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><span aria-hidden="true"></span></button>
+                </div>
+                <div class="modal-body">
+
+                    <div id="cadastroLine"></div>
+
+                </div>
+                <div class="modal-footer">
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="modalEdit-line" class="modal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Editar Line</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><span aria-hidden="true"></span></button>
+                </div>
+                <div class="modal-body">
+
+                    <div id="editLine"></div>
+
+
+
+                </div>
+                <div class="modal-footer">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modalDelete-line" class="modal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Delete Line</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><span aria-hidden="true"></span></button>
+                </div>
+                <div class="modal-body">
+
+                    <div id="DeleteLine"></div>
+
+
+
+                </div>
+                <div class="modal-footer">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+
+<script>
+
+    $(document).ready(function () {
+
+        setTimeout(function () {
+            $(".alert").alert('close');
+        }, 5000)
+
+    });
+</script>
+
+
+
+
+
